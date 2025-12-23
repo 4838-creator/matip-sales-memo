@@ -1,0 +1,282 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== ベース ===== */
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #111111;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+/* ===== レイアウト ===== */
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 14px 40px;
+}
+
+/* ===== ヘッダー ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: #2563eb; /* 青 */
+  color: #ffffff;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sub {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;      /* ← これ */
+  padding-right: 12px; /* ← これも */
+}
+
+.header-actions button {
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+/* ===== カード ===== */
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+/* ===== 入力 ===== */
+.label {
+  font-size: 12px;
+  color: #374151;
+  margin: 10px 0 6px;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+/* ===== ボタン ===== */
+.btn {
+  width: 100%;
+  margin-top: 14px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn.small {
+  width: auto;
+  padding: 8px 12px;
+}
+
+.ghost {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #111111;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* ===== 一覧 ===== */
+.list {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.deal-title {
+  font-weight: 700;
+}
+
+.meta {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 6px;
+}
+
+.empty {
+  color: #6b7280;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+/* ===== 任せる/自分で チップ ===== */
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.chip {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #111111;
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.chip-on {
+  border-color: rgba(37, 99, 235, 0.9);
+  background: rgba(37, 99, 235, 0.12);
+}
+
+/* ===== 一覧カードの余白を整える（後勝ち上書き） ===== */
+.deal {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;   /* ← ここ重要 */
+}
+
+.deal-top {
+  align-items: flex-start; /* 期限バッジとタイトルの高さズレを自然に */
+  gap: 12px;
+  margin-bottom: 8px;      /* タイトル行の下に余白 */
+}
+
+.deal-title {
+  font-weight: 800;
+  font-size: 16px;         /* 会社名を少し強く */
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.badge {
+  white-space: nowrap;     /* 期限バッジが折り返さない */
+  padding: 6px 10px;
+}
+
+.deal-memo {
+  margin-top: 6px;
+  line-height: 1.6;        /* 文章の読みやすさ */
+  margin-top: 10px;
+  line-height: 1.6; 
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.meta span {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.meta + .meta {
+  margin-top: 6px;         /* メタ2段目との間隔 */
+}
+
+.actions {
+  margin-top: 12px;        /* メタ→ボタンの間隔 */
+  gap: 10px;
+}
+
+/* ===== 一覧カード（案件） ===== */
+.deal {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.deal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  font-size: 12px;
+  color: #374151;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.deal-memo {
+  margin-top: 10px;
+  color: #111111;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* ===== メタ行（タグ） ===== */
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* pill（タグ） */
+.pill {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+/* 色分け：高=赤 / 中=黄 / 低=灰 */
+.pill-hi {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.pill-mid {
+  background: #fef9c3;
+  border-color: #fde68a;
+  color: #854d0e;
+}
+
+.pill-lo {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #374151;
+}
+
+.pill-neutral {
+  background: #ffffff;
+  border-color: #e5e7eb;
+  color: #374151;
+}
